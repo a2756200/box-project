@@ -1,0 +1,23 @@
+# Build outputs / binaries
+*.apk
+*.idsig
+*.dex
+*.zip
+base.apk
+aligned.apk
+app.apk
+classes.dex
+compiled.zip
+gen/
+classes/
+dexout/
+
+# Keystore / signing secrets — NEVER commit
+*.keystore
+*.jks
+*.keystore.bak
+
+# Backups / local
+*.bak
+*.bak2
+*.log
