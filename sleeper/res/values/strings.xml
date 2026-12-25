@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">TV空闲休眠</string>
+    <string name="accessibility_desc">长时间无遥控器操作时，自动让电视盒子息屏休眠，避免空转浪费网络带宽。</string>
+</resources>
