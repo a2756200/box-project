@@ -12,7 +12,7 @@ gen/
 classes/
 dexout/
 
-# Keystore / signing secrets — NEVER commit
+# Keystore / signing secrets 鈥?NEVER commit
 *.keystore
 *.jks
 *.keystore.bak
@@ -21,3 +21,7 @@ dexout/
 *.bak
 *.bak2
 *.log
+
+# 例外：仓库内直接提供可安装 APK
+!apk/
+!apk/*.apk
