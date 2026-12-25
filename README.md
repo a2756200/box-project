@@ -1,3 +1,5 @@
+![banner](assets/banner.svg)
+
 # 盒子小工具（box-project）—— 小白版使用说明
 
 给**已 root 的安卓电视盒子**用的两个小工具 + 一键安装脚本。
