@@ -12,6 +12,19 @@
 
 ---
 
+## 📥 快速下载（点一下就下）
+| 文件 | 说明 | 下载 |
+|---|---|---|
+| sleeper.apk | 自动休眠 + 睡前退直播 | [⬇ 下载](https://github.com/a2756200/box-project/raw/main/apk/sleeper.apk) |
+| strkeeper.apk | 防深度待机·秒醒 | [⬇ 下载](https://github.com/a2756200/box-project/raw/main/apk/strkeeper.apk) |
+| install-all.bat | 一键安装脚本 | [⬇ 下载](https://github.com/a2756200/box-project/raw/main/install-all.bat) |
+
+![license](https://img.shields.io/badge/license-MIT-green) ![platform](https://img.shields.io/badge/Android-TV%20box-blue) ![root](https://img.shields.io/badge/needs-root-orange)
+
+> 懒人三步：下载上面 3 个文件 → 放同一个文件夹 → 双击 `install-all.bat` → 回车。搞定。
+
+---
+
 ## 一、你需要准备（都很简单）
 1. 一台**已经 root 的安卓电视盒子**（本项目针对 KernelSU 的盒子，如 HK1 RBOX K8）。
 2. 一台 **Windows 电脑**。
