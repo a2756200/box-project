@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f2027"/>
+      <stop offset="0.5" stop-color="#203a43"/>
+      <stop offset="1" stop-color="#2c5364"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="240" rx="18" fill="url(#g)"/>
+  <circle cx="120" cy="120" r="46" fill="none" stroke="#4dd0e1" stroke-width="6"/>
+  <path d="M120 92 v34 l24 14" fill="none" stroke="#4dd0e1" stroke-width="6" stroke-linecap="round"/>
+  <text x="210" y="112" fill="#ffffff" font-size="52" font-weight="700">盒子小工具 · box-project</text>
+  <text x="212" y="168" fill="#b2ebf2" font-size="30">自动休眠 + 睡前退直播 · 防深度待机秒醒 · 一键安装</text>
+</svg>
