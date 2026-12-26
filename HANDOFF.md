@@ -47,6 +47,27 @@
 4. **文档**：可加英文版 README、给 APK 配图标、GitHub Pages 首页。
 5. 若坚持“全家透明旁路由”，评估给盒子刷 OpenWrt/Linux（风险大，需用户明确同意）。
 
+## 4b. 电脑实时操控盒子画面（scrcpy，已跑通）
+- 用 **scrcpy** 在电脑上看盒子画面并用鼠标键盘操控。已装：WinGet 的 `Genymobile.scrcpy` v5.0.1。
+- 一键脚本：`scripts/scrcpy-view.bat`（双击 → 连盒子 → 唤醒 → 弹画面窗口，带 `--stay-awake` 看画面时不休眠）。
+- 手动命令：
+  ```bat
+  adb connect 192.168.2.25:5555
+  scrcpy -s 192.168.2.25:5555 --stay-awake --max-size 1280 --video-bit-rate 4M
+  ```
+- **常见故障**：黑屏/看不了 = 盒子睡了(`mWakefulness=Asleep`)或 adb 掉线。解法：`adb -s <ip>:5555 shell input keyevent 26` 唤醒，再重开 scrcpy。（本会话已实测此流程。）
+- 注意：sleeper 的 2 小时自动休眠会在无人看时灭屏；scrcpy 开着时 `--stay-awake` 可压住。
+
+## 4c. 手机手势遥控项目（⚠️ 源码已丢失，需重建）
+- 目标：**手机当遥控器**，用手势通过网络控制盒子（点按/滑动/返回/主页/音量等）。
+- 原设计（凭记录，代码已不在本机、盒子也未安装 `com.box.gestureremote`）：
+  - 盒子端 App 包名 `com.box.gestureremote`，含 `GestureRemoteApp`、`GestureHttpService`（前台服务起一个 HTTP 服务，端口约 8080）、`HttpServer`、`GestureMapper`（把指令映射成动作）、`GestureView`。
+  - 动作实现：优先 **AccessibilityService.performGlobalAction**（HOME/BACK/RECENTS），音量/方向键用 `dispatchGesture` 或注入按键；IR 相关记录为 `/sys/class/sec/tsp/cmd`（**存疑，需在该盒子核实是否真有 IR 节点**）。
+  - 手机端 APK 曾命名 `手势遥控器-无权限版.apk`（无系统权限版，走网络发指令）。
+  - 已知坑：`GestureRemoteApp.onCreate` 需 Toast 确认服务启动；盒子重启后 adb_keys 恢复自动化 pending。
+- **接手者任务**：按上述规格重写 Android 工程（可复用本仓库 sleeper 的 build.ps1 构建流程），或改用更简单的方案（如盒子端跑一个接收 HTTP→`input`/无障碍的脚本，手机端网页/小程序发指令）。
+- 现状：**无可交付代码**，仅本规格。若你能连到旧设备/备份可尝试找回 `com.box.gestureremote` 的 apk 反编译。
+
 ## 5. 安全红线
 - 只用用户自己的设备/账号/密码；不绕过授权、不碰盗版/破解（用户曾要“Skydive第三方免费版”，那是付费跳伞App的破解版，已拒绝）。
 - 仓库里**永远不要**提交：keystore、签名密码、订阅URL/token、真实内网IP、adb私钥。
